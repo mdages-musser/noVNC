@@ -1,0 +1,3 @@
+# Batch files need CRLF line endings to run reliably, whatever the cloner's autocrlf setting.
+*.cmd text eol=crlf
+*.bat text eol=crlf
