@@ -2,8 +2,13 @@
 
 Fork-local tools for viewing B&R VC4 visualizations (ARsim or a real target) through noVNC.
 
+**Quick start:** install mise (`winget install jdx.mise`), then double-click `start.cmd` in the repo root.
+It installs Python, builds `.venv`, starts the proxy and opens the launcher window. Close its console window
+to stop the proxy.
+
 | Command | What it does |
 |---|---|
+| `start.cmd` | Double-click launcher: `mise trust`, `mise install`, then `mise run start` |
 | `mise install` | Installs the pinned Python and creates `.venv` |
 | `mise run start` | Starts websockify on `127.0.0.1:6080` and opens `connect.html` in an Edge app window |
 | `mise run orca -- -target 127.0.0.1:5903` | Starts the proxy if needed and opens the target inline in an Orca browser tab (default `127.0.0.1:5902`) |

@@ -1,4 +1,4 @@
-# B&R VNC tooling for this fork: `mise install`, `mise run setup`, then `mise run start`.
+# B&R VNC tooling for this fork: double-click start.cmd, or `mise install` then `mise run start`.
 # See utils/br/README.md.
 [tools]
 python = "3.13.17"
