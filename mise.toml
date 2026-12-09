@@ -25,3 +25,11 @@ run = "powershell -NoProfile -ExecutionPolicy Bypass -File utils/br/orca.ps1"
 description = "Check a VNC server's pixel format: mise run probe -- host[:port] [password]"
 depends = ["setup"]
 run = '.venv\Scripts\python utils/br/vncfmt.py'
+
+[tasks.package]
+description = "Build dist/noVNC-BR.exe, a single-file launcher that needs nothing installed"
+depends = ["setup"]
+run = [
+	'.venv\Scripts\python -m pip install --disable-pip-version-check -q -r utils/br/build-requirements.txt',
+	'.venv\Scripts\python utils/br/package.py',
+]
