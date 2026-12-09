@@ -1,5 +1,5 @@
 # Open a VNC target inline in an Orca browser tab, starting the proxy first if it isn't running.
-# Run through mise (`mise run orca -- 127.0.0.1:5903`) so `python` is the repo .venv.
+# Run through mise (`mise run orca -- -target 127.0.0.1:5903`), which builds the repo .venv it starts the proxy from.
 # The password, if given, rides in the tab's URL -- fine on 127.0.0.1, but leave it off to be prompted instead.
 param(
 	[string]$target = '127.0.0.1:5902',
@@ -13,7 +13,7 @@ $repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 if (-not (Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort $port -State Listen -ErrorAction SilentlyContinue)) {
 	$env:PYTHONPATH = $PSScriptRoot
 	$serve = Join-Path $PSScriptRoot 'serve.py'
-	Start-Process (Get-Command python).Source -WindowStyle Hidden -ArgumentList `
+	Start-Process (Join-Path $repo '.venv\Scripts\python.exe') -WindowStyle Hidden -ArgumentList `
 		"`"$serve`"", '--web', "`"$repo`"", '--token-plugin', 'anyhost.AnyHost', "127.0.0.1:$port"
 	$deadline = (Get-Date).AddSeconds(10)
 	while (-not (Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort $port -State Listen -ErrorAction SilentlyContinue)) {
