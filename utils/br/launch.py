@@ -1,10 +1,9 @@
 """Start the noVNC proxy on 127.0.0.1:6080 (--port to change) and open the launcher window (connect.html).
 
-The entry point for both `mise run start` and the released noVNC-BR.exe. Close the console window to stop.
+The entry point for both `mise run start` and start.cmd in the release zip. Close the console window to stop.
 The proxy listens on 127.0.0.1 only and reaches any host:port the launcher asks for -- keep it local.
 """
 import argparse
-import multiprocessing
 import os
 import socket
 import subprocess
@@ -17,15 +16,13 @@ from pathlib import Path
 
 DEFAULT_PORT = 6080
 
-# numpy is left out of the exe on purpose (see package.py). Module level, so the per-connection children,
+# numpy is left out of the release zip on purpose (see package.py). Module level, so the per-connection children,
 # which re-import this file, are quiet too.
 warnings.filterwarnings("ignore", message="no 'numpy' module")
 
 
 def web_root() -> Path:
-    """The folder holding vnc.html, app/ and core/: unpacked next to the exe, or the repo root."""
-    if getattr(sys, "frozen", False):
-        return Path(sys._MEIPASS) / "web"
+    """The folder holding vnc.html, app/ and core/: the repo root, or files/ in the release zip (same layout)."""
     return Path(__file__).resolve().parents[2]
 
 
@@ -68,7 +65,8 @@ def main() -> None:
         open_launcher(url)
         return
 
-    sys.path.insert(0, str(Path(__file__).resolve().parent))  # anyhost, serve (already on the path when frozen)
+    # anyhost, serve. The release zip's embeddable Python doesn't add the script's folder to sys.path by itself.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import serve  # noqa: F401 -- patches websockify to send no-cache headers
     from websockify import websocketproxy
 
@@ -83,8 +81,5 @@ def main() -> None:
     websocketproxy.websockify_init()
 
 
-if __name__ == "__main__":
-    # websockify spawns a process per connection; in the frozen exe each child re-runs this file and
-    # freeze_support() turns it into that child instead of a second proxy.
-    multiprocessing.freeze_support()
+if __name__ == "__main__":  # websockify spawns a process per connection, and each child re-imports this file
     main()

@@ -27,9 +27,6 @@ depends = ["setup"]
 run = '.venv\Scripts\python utils/br/vncfmt.py'
 
 [tasks.package]
-description = "Build dist/noVNC-BR.exe, a single-file launcher that needs nothing installed"
+description = "Build dist/noVNC-BR.zip, a portable folder (embeddable Python + start.cmd) that needs nothing installed"
 depends = ["setup"]
-run = [
-	'.venv\Scripts\python -m pip install --disable-pip-version-check -q -r utils/br/build-requirements.txt',
-	'.venv\Scripts\python utils/br/package.py',
-]
+run = '.venv\Scripts\python utils/br/package.py'
