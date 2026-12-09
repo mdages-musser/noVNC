@@ -14,7 +14,7 @@ run = '.venv\Scripts\python -m pip install --disable-pip-version-check -q -r uti
 [tasks.start]
 description = "Start the local proxy on 127.0.0.1:6080 and open the launcher window"
 depends = ["setup"]
-run = "powershell -NoProfile -ExecutionPolicy Bypass -File utils/br/start.ps1"
+run = '.venv\Scripts\python utils/br/launch.py'
 
 [tasks.orca]
 description = "Open a VNC target inline in an Orca tab: mise run orca -- [-target host:port] [-password pw] [-quality 2|6|9]"

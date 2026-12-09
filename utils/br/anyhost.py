@@ -1,7 +1,7 @@
 """websockify token plugin: the token IS the target, as "host" or "host:port" (default port 5900).
 
 Lets the launcher page connect to any VNC server without a token file. Only safe because
-start-novnc.ps1 binds websockify to 127.0.0.1 -- never expose this proxy on the network.
+launch.py binds websockify to 127.0.0.1 -- never expose this proxy on the network.
 """
 from websockify.token_plugins import BasePlugin
 
